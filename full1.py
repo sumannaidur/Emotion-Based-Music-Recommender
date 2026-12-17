@@ -1,3 +1,4 @@
+from operator import ge
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
@@ -136,7 +137,7 @@ def chat():
 
     session['chat_history'].append(f"Bot: {bot_reply}")
 
-    if len(session['user_messages']) >= 6:
+    if ge(len(session['user_messages']), 6):
         mood_prompt = (
             "You have been having a conversation with a user. Based on their responses, "
             "what is their current emotional state? Choose ONLY from: happy, sad, angry, relaxed, excited.\n"
@@ -231,7 +232,7 @@ def reset_chat():
     session.pop("conversation", None)
     return jsonify({"status": "reset"})
 
-@app.route('/final_mood/$mood')
+@app.route('/final_mood/\x3cmood\x3e')
 def final_mood(mood):
     language = session.get('language')
     songs = fetch_songs(mood, language=language)
