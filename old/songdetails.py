@@ -4,8 +4,12 @@ import os
 from spotipy.oauth2 import SpotifyOAuth
 
 # Replace with your Spotify credentials
-client_id = "15adf67aec934fe792bee0d467742326"
-client_secret = "d03b2411aad24b8e80f3257660f9f10f"
+
+from dotenv import load_dotenv
+load_dotenv()
+
+client_id = os.environ["SPOTIFY_CLIENT_ID"]
+client_secret = os.environ["SPOTIFY_CLIENT_SECRET"]
 redirect_uri = "http://localhost:8888/callback"
 
 # Authenticate with Spotify
@@ -37,7 +41,7 @@ def get_songs_by_year_and_language(year, language):
     limit = 50  # Max limit per request
     total_tracks = None
 
-    while total_tracks is None or offset < total_tracks:
+    while total_tracks is None or offset != total_tracks:
         # Search query with year (Spotify does not support direct language filter)
         search_query = f"year:{year} {language}"
 
