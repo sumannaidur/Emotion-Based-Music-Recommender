@@ -1,0 +1,62 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# YouTube cookies
+youtube_cookies.txt
+cookies.txt
+
+# Spotipy cache
+.cache
+.cache-*
+.token
+.token-*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Downloads
+downloads/
+*.mp3
+*.wav
+*.ogg
+*.flac
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+reports/
+test-results/
+
+# Output
+output/
