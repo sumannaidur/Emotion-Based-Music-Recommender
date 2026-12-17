@@ -9,8 +9,12 @@ from spotipy.oauth2 import SpotifyOAuth
 from youtubesearchpython import VideosSearch  # ✅ Replacing YouTube API
 
 # === Spotify Credentials ===
-SPOTIPY_CLIENT_ID = "15adf67aec934fe792bee0d467742326"
-SPOTIPY_CLIENT_SECRET = "d03b2411aad24b8e80f3257660f9f10f"
+
+from dotenv import load_dotenv
+load_dotenv()
+
+SPOTIPY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIPY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 SPOTIPY_REDIRECT_URI = "http://127.0.0.1:8888/callback"
 
 # === Authenticate with Spotify ===
@@ -36,7 +40,7 @@ def get_songs_by_year_and_language(year, language):
     limit = 50
     total_tracks = None
 
-    while total_tracks is None or offset < total_tracks:
+    while total_tracks is None or offset != total_tracks:
         search_query = f"year:{year} {language}"
         try:
             results = sp.search(q=search_query, type="track", limit=limit, offset=offset)
@@ -184,4 +188,4 @@ for year in years:
         else:
             print(f"⚠️ No songs found for {year} - {language}")
 
-print("✅ All song features saved to song_features.csv!")  
+print("✅ All song features saved to song_features.csv!")
