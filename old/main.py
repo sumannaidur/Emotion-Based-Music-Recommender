@@ -5,8 +5,12 @@ from spotipy.oauth2 import SpotifyOAuth
 from features import process_song  # Import feature extraction function
 
 # Replace with your Spotify credentials
-client_id = "15adf67aec934fe792bee0d467742326"
-client_secret = "d03b2411aad24b8e80f3257660f9f10f"
+
+from dotenv import load_dotenv
+load_dotenv()
+
+client_id = os.environ["SPOTIFY_CLIENT_ID"]
+client_secret = os.environ["SPOTIFY_CLIENT_SECRET"]
 redirect_uri = "http://localhost:8888/callback"
 
 # Authenticate with Spotify
