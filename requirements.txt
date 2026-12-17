@@ -11,3 +11,8 @@ google-generativeai
 scikit-learn
 joblib
 google-genai
+Flask
+Werkzeug
+mysql-connector-python
+DeepFace
+textblob
