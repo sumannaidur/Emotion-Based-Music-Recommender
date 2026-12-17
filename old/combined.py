@@ -1,3 +1,4 @@
+from operator import lt
 import spotipy
 import csv
 import os
@@ -40,7 +41,7 @@ def get_songs_by_year_and_language(year, language):
     limit = 50
     total_tracks = None
 
-    while total_tracks is None or offset != total_tracks:
+    while total_tracks is None or lt(offset, total_tracks):
         search_query = f"year:{year} {language}"
         try:
             results = sp.search(q=search_query, type="track", limit=limit, offset=offset)
