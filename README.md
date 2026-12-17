@@ -1,140 +1,64 @@
-# 🎧 Emotion-Based Music Recommender
+# Emotion-Based Music Recommender
 
-An AI-powered web application that detects user **mood** via **text or voice input** and recommends personalized songs using **Spotify**, **YouTube**, and **lyrics analysis**.
+A final-year Information Science and Engineering team project exploring personalized music recommendations based on emotion. The repository includes Flask prototypes for text, voice and face input, Spotify integration, Gemini-based mood analysis, and separate music data and audio analysis scripts.
 
----
-## 🎬 Demo
+## Demo
 
-![Demo Preview](media/demo.gif)
+![Historical project demo](media/demo.gif)
 
----
+The demo is historical evidence, not a guarantee that the current external services still work.
 
-## 🔍 Overview
+## Project structure
 
-This project intelligently recommends music based on a user's emotional state. It leverages:
-- **Gemini AI** for emotion detection (text/voice)
-- **Spotify and YouTube APIs** for music discovery
-- **Genius/Gemini fallback** for lyrics analysis
-- **Librosa** for audio feature extraction
-- **SQLite** for lightweight local storage
+| File | Purpose |
+| --- | --- |
+| app.py | Flask prototype using MySQL |
+| full1.py | Flask prototype using SQLite |
+| setup_db.py | Initialize empty local SQLite tables |
+| main_v2.py | Separate music data and analysis pipeline |
+| templates/ and static/ | User interface resources |
+| old/ | Historical experiments |
+| tests/ | Offline source and database checks |
 
----
+## Local setup
 
-## 🚀 Features
+Python 3.11 is the baseline for the offline checks. The application dependencies, external service availability and model compatibility have not been fully qualified.
 
-- 🎤 **Dual-mode mood input** (Text + Voice)
-- 🤖 **Gemini-powered mood analysis**
-- 🎶 **Real-time music suggestions**
-- 🧠 **Fallback lyrics + mood extraction via Gemini**
-- 📊 **Tempo & key analysis with Librosa**
-- 💾 **Database storage using SQLite**
+    git clone https://github.com/sumannaidur/Emotion-Based-Music-Recommender.git
+    cd Emotion-Based-Music-Recommender
+    python -m venv .venv
 
----
+Activate the environment, then:
 
-## 🛠️ Tech Stack
+    python -m pip install -r requirements.txt
 
-| Category     | Tools/APIs                              |
-|--------------|----------------------------------------|
-| Language     | Python 3.x                             |
-| Backend      | Flask                                  |
-| AI/ML        | Google Gemini, Librosa                 |
-| APIs         | Spotify, YouTube Data API, Genius      |
-| Frontend     | HTML5, CSS3, JavaScript (Basic)        |
-| Database     | SQLite                                 |
+Copy .env.example to .env locally and configure your own newly issued credentials. The SQLite prototype uses FLASK_SECRET_KEY, SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET and GEMINI_API_KEY. See SECURITY.md. Do not commit populated environment files.
 
----
+Initialize and start the SQLite prototype:
 
-## ⚙️ Setup Instructions
+    python setup_db.py
+    python full1.py
 
-### 🔐 1. Clone the Repository
-```bash
-git clone https://github.com/sumannaidur/Emotion-Based-Music-Recommender.git
-cd Emotion-Based-Music-Recommender
-```
+Open http://localhost:5000. The MySQL variant additionally requires a configured database and schema. The separate main_v2.py pipeline uses numbered Spotify credential pairs. External APIs, downloads, model dependencies and end-to-end application functionality are not covered by the offline checks.
 
-### 🧪 2. Create a Virtual Environment
-```bash
-python -m venv venv
-source venv/bin/activate    # On Windows: venv\Scripts\activate
-```
+## Test evidence
 
-### 📦 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+    python -m unittest discover -s tests -v
 
-### 🔑 4. Set Up API Keys
-Create a `.env` file in the root directory with the following variables:
-```env
-SPOTIFY_CLIENT_ID=your_spotify_client_id
-SPOTIFY_CLIENT_SECRET=your_spotify_client_secret
-YOUTUBE_API_KEY=your_youtube_api_key
-GEMINI_API_KEY_1=your_gemini_key
-GEMINI_API_KEY_2=optional_secondary
-GEMINI_API_KEY_3=optional_tertiary
-```
+These checks require only Python's standard library. They validate source compilation, dynamic Flask route declarations and SQLite schema creation with synthetic records in a temporary database. They do not establish that authentication, recommendation accuracy or external integrations work.
 
-> **Note:** Use dotenv to securely load environment variables.
+[Offline portfolio checks workflow](https://github.com/sumannaidur/Emotion-Based-Music-Recommender/actions/workflows/offline-checks.yml)
 
-### ▶️ 5. Run the App
-```bash
-python app.py
-```
-Visit: [http://localhost:5000](http://localhost:5000)
+## Security
 
----
+Secrets and generated authentication/database artifacts were removed from the current branch. Historical commits may still contain sensitive material. Exposed credentials must be revoked or rotated before using the application; see SECURITY.md. This is a student prototype, not a production service.
 
-## 🎯 How It Works
+## Team
 
-1. **Mood Detection**: User inputs mood via text or voice
-2. **AI Analysis**: Gemini AI processes and categorizes emotions
-3. **Music Matching**: System searches Spotify/YouTube for mood-appropriate songs
-4. **Lyrics Analysis**: Fallback system analyzes song lyrics for emotional context
-5. **Audio Features**: Librosa extracts tempo, key, and other musical characteristics
-6. **Recommendation**: Personalized playlist generated based on detected mood
+Suman Naidu R, Yashaswini N P, Divya L
 
----
+B.E. Information Science, APS College of Engineering (2021–2025).
 
-## 🔧 API Requirements
+## Technologies
 
-To run this project, you'll need API keys from:
-
-- **Spotify for Developers** - Music streaming and metadata
-- **YouTube Data API** - Video content and metadata
-- **Google Gemini API** - AI-powered emotion detection
-- **Genius API** - Lyrics fetching and analysis
-
----
-
-## 📚 Acknowledgements
-
-- [Google Gemini API](https://ai.google.dev/)
-- [Spotify for Developers](https://developer.spotify.com/)
-- [YouTube Data API](https://developers.google.com/youtube/v3)
-- [Librosa](https://librosa.org/)
-- [Genius API](https://docs.genius.com/)
-- [Flask Framework](https://flask.palletsprojects.com/)
-
----
-
-## 👨‍💻 Developed By
-
-**Suman Naidu R**, **Yashaswini N P**, **Divya L**
-
-B.E. (Information Science), APS College of Engineering[2021-2025]
-
----
-
-## 🙋‍♂️ Contributing
-
-Contributions are welcome! For major changes, please open an issue first to discuss what you'd like to change.
-
-1. Fork the Project
-2. Create your Feature Branch 
-3. Commit your Changes 
-4. Push to the Branch 
-5. Open a Pull Request
-
----
-
-**⭐ If you found this project helpful, please consider giving it a star!**
+Python, Flask, SQLite, MySQL, Spotify, Google Gemini, DeepFace, Librosa, HTML, CSS and JavaScript.
