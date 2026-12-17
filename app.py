@@ -1,3 +1,4 @@
+from operator import ge
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 import mysql.connector
@@ -21,10 +22,10 @@ app.secret_key = os.environ["FLASK_SECRET_KEY"]
 # ---------- MySQL DB Connection ----------
 def get_db_connection():
     return mysql.connector.connect(
- host=os.environ["DB_HOST"],
- user=os.environ["DB_USER"],
- password=os.environ["DB_PASSWORD"],
- database=os.environ["DB_NAME"]
+        host=os.environ["DB_HOST"],
+        user=os.environ["DB_USER"],
+        password=os.environ["DB_PASSWORD"],
+        database=os.environ["DB_NAME"]
     )
 
 # ---------- Spotify Credentials ----------
@@ -42,16 +43,16 @@ model = genai.GenerativeModel("gemini-1.5-flash")
 
 def detect_emotion_from_face(image_path):
     try:
- result = DeepFace.analyze(image_path, actions=['emotion'], enforce_detection=False)
+        result = DeepFace.analyze(image_path, actions=['emotion'], enforce_detection=False)
         return result[0]['dominant_emotion'].lower()
     except:
         return "neutral"
     
 def fetch_songs(emotion=None, language=None, base_folder="output"):
- songs = []
+    songs = []
     
     # ✅ Step 0: Define emotion-to-mood mapping
- mood_map = {
+    mood_map = {
         "happy": ["happy"],
         "sad": ["sad", "happy"],
         "angry": ["calm"],
@@ -157,7 +158,7 @@ def chat():
     session['chat_history'].append(f"Bot: {bot_reply}")
 
     # After 6 messages from user, infer final mood
-    if len(session.get('user_messages', [])) >= 6:
+    if ge(len(session.get('user_messages', [])), 6):
         mood_prompt = (
             "You have been having a conversation with a user. Based on their responses, "
             "what is their current emotional state? Choose ONLY from: happy, sad, angry, relaxed, excited.\n"
@@ -285,7 +286,7 @@ def reset_chat():
     session.pop("conversation", None)
     return jsonify({"status": "reset"})
 
-@app.route('/final_mood/$mood')
+@app.route('/final_mood/\x3cmood\x3e')
 def final_mood(mood):
     language = session.get('language')  # ✅ get selected language from session
     songs = fetch_songs(mood, language=language)  # ✅ pass language to fetch_songs
@@ -314,56 +315,56 @@ def reset_session():
 
 @app.route('/detect_face', methods=['POST'])
 def detect_face():
-    file = request.files['file']
-    image_path = "uploaded_face.jpg"
-    file.save(image_path)
-    emotion = detect_emotion_from_face(image_path)
+ file = request.files['file']
+ image_path = "uploaded_face.jpg"
+ file.save(image_path)
+ emotion = detect_emotion_from_face(image_path)
     
-    language = session.get('language')  # ✅ get language from session
-    songs = fetch_songs(emotion, language=language)  # ✅ use it
+ language = session.get('language')  # ✅ get language from session
+ songs = fetch_songs(emotion, language=language)  # ✅ use it
     
     return render_template('resulting.html', emotion=emotion, songs=songs)
 
 @app.route('/save_feedback', methods=['POST'])
 def save_feedback():
-    song_name = request.form['song_name']
-    user_feedback = request.form['feedback']
-    emotion = request.form['emotion']
+ song_name = request.form['song_name']
+ user_feedback = request.form['feedback']
+ emotion = request.form['emotion']
     
     # Retrieve the logged-in user's ID (make sure the user is logged in)
     if 'username' not in session:
         return "User not logged in."
 
-    username = session['username']
+ username = session['username']
     
     # Get the user_id from the users table
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT id FROM users WHERE username = %s", (username,))
-    user = cursor.fetchone()
-    cursor.close()
+ conn = get_db_connection()
+ cursor = conn.cursor()
+ cursor.execute("SELECT id FROM users WHERE username = %s", (username,))
+ user = cursor.fetchone()
+ cursor.close()
 
     if user:
-        user_id = user[0]
+ user_id = user[0]
         
         # Insert feedback into the feedback table
-        cursor = conn.cursor()
-        cursor.execute("INSERT INTO feedback (song_name, user_id, emotion, feedback) VALUES (%s, %s, %s, %s)",
+ cursor = conn.cursor()
+ cursor.execute("INSERT INTO feedback (song_name, user_id, emotion, feedback) VALUES (%s, %s, %s, %s)",
                        (song_name, user_id, emotion, user_feedback))
-        conn.commit()
-        cursor.close()
-        conn.close()
+ conn.commit()
+ cursor.close()
+ conn.close()
         
         return "Feedback submitted successfully."
     else:
-        conn.close()
+ conn.close()
         return "User not found."
 
 @app.route('/logout')
 def logout():
-    session.clear()
+ session.clear()
     return redirect(url_for('home'))
 
 
 if __name__ == '__main__':
-    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
+ app.run(debug=os.getenv("FLASK_DEBUG") == "1")
