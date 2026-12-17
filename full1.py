@@ -13,7 +13,7 @@ import google.generativeai as genai
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = "secret123"
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 
 # ---------- SQLite DB Connection ----------
 def get_db_connection():
@@ -22,8 +22,8 @@ def get_db_connection():
     return conn
 
 # ---------- Spotify Credentials ----------
-SPOTIFY_CLIENT_ID = "15adf67aec934fe792bee0d467742326"
-SPOTIFY_CLIENT_SECRET = "d03b2411aad24b8e80f3257660f9f10f"
+SPOTIFY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIFY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 
 sp = spotipy.Spotify(auth_manager=SpotifyClientCredentials(
     client_id=SPOTIFY_CLIENT_ID,
@@ -231,7 +231,7 @@ def reset_chat():
     session.pop("conversation", None)
     return jsonify({"status": "reset"})
 
-@app.route('/final_mood/<mood>')
+@app.route('/final_mood/$mood')
 def final_mood(mood):
     language = session.get('language')
     songs = fetch_songs(mood, language=language)
@@ -294,4 +294,4 @@ def logout():
     return redirect(url_for('home'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
