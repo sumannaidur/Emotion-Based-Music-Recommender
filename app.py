@@ -315,56 +315,56 @@ def reset_session():
 
 @app.route('/detect_face', methods=['POST'])
 def detect_face():
- file = request.files['file']
- image_path = "uploaded_face.jpg"
- file.save(image_path)
- emotion = detect_emotion_from_face(image_path)
+    file = request.files['file']
+    image_path = "uploaded_face.jpg"
+    file.save(image_path)
+    emotion = detect_emotion_from_face(image_path)
     
- language = session.get('language')  # ✅ get language from session
- songs = fetch_songs(emotion, language=language)  # ✅ use it
+    language = session.get('language')  # ✅ get language from session
+    songs = fetch_songs(emotion, language=language)  # ✅ use it
     
     return render_template('resulting.html', emotion=emotion, songs=songs)
 
 @app.route('/save_feedback', methods=['POST'])
 def save_feedback():
- song_name = request.form['song_name']
- user_feedback = request.form['feedback']
- emotion = request.form['emotion']
+    song_name = request.form['song_name']
+    user_feedback = request.form['feedback']
+    emotion = request.form['emotion']
     
     # Retrieve the logged-in user's ID (make sure the user is logged in)
     if 'username' not in session:
         return "User not logged in."
 
- username = session['username']
+    username = session['username']
     
     # Get the user_id from the users table
- conn = get_db_connection()
- cursor = conn.cursor()
- cursor.execute("SELECT id FROM users WHERE username = %s", (username,))
- user = cursor.fetchone()
- cursor.close()
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id FROM users WHERE username = %s", (username,))
+    user = cursor.fetchone()
+    cursor.close()
 
     if user:
- user_id = user[0]
+        user_id = user[0]
         
         # Insert feedback into the feedback table
- cursor = conn.cursor()
- cursor.execute("INSERT INTO feedback (song_name, user_id, emotion, feedback) VALUES (%s, %s, %s, %s)",
+        cursor = conn.cursor()
+        cursor.execute("INSERT INTO feedback (song_name, user_id, emotion, feedback) VALUES (%s, %s, %s, %s)",
                        (song_name, user_id, emotion, user_feedback))
- conn.commit()
- cursor.close()
- conn.close()
+        conn.commit()
+        cursor.close()
+        conn.close()
         
         return "Feedback submitted successfully."
     else:
- conn.close()
+        conn.close()
         return "User not found."
 
 @app.route('/logout')
 def logout():
- session.clear()
+    session.clear()
     return redirect(url_for('home'))
 
 
 if __name__ == '__main__':
- app.run(debug=os.getenv("FLASK_DEBUG") == "1")
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
