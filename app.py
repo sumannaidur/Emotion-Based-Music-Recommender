@@ -16,20 +16,20 @@ import pandas as pd
 
 load_dotenv()
 app = Flask(__name__)
-app.secret_key = "secret123"  # Needed for session
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 
 # ---------- MySQL DB Connection ----------
 def get_db_connection():
     return mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Divya@123",
-        database="music_project"
+ host=os.environ["DB_HOST"],
+ user=os.environ["DB_USER"],
+ password=os.environ["DB_PASSWORD"],
+ database=os.environ["DB_NAME"]
     )
 
 # ---------- Spotify Credentials ----------
-SPOTIFY_CLIENT_ID = "15adf67aec934fe792bee0d467742326"
-SPOTIFY_CLIENT_SECRET = "d03b2411aad24b8e80f3257660f9f10f"
+SPOTIFY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIFY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 
 sp = spotipy.Spotify(auth_manager=SpotifyClientCredentials(
     client_id=SPOTIFY_CLIENT_ID,
@@ -42,16 +42,16 @@ model = genai.GenerativeModel("gemini-1.5-flash")
 
 def detect_emotion_from_face(image_path):
     try:
-        result = DeepFace.analyze(image_path, actions=['emotion'], enforce_detection=False)
+ result = DeepFace.analyze(image_path, actions=['emotion'], enforce_detection=False)
         return result[0]['dominant_emotion'].lower()
     except:
         return "neutral"
     
 def fetch_songs(emotion=None, language=None, base_folder="output"):
-    songs = []
+ songs = []
     
     # ✅ Step 0: Define emotion-to-mood mapping
-    mood_map = {
+ mood_map = {
         "happy": ["happy"],
         "sad": ["sad", "happy"],
         "angry": ["calm"],
@@ -285,7 +285,7 @@ def reset_chat():
     session.pop("conversation", None)
     return jsonify({"status": "reset"})
 
-@app.route('/final_mood/<mood>')
+@app.route('/final_mood/$mood')
 def final_mood(mood):
     language = session.get('language')  # ✅ get selected language from session
     songs = fetch_songs(mood, language=language)  # ✅ pass language to fetch_songs
@@ -366,4 +366,4 @@ def logout():
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
