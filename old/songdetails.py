@@ -1,3 +1,4 @@
+from operator import lt
 import spotipy
 import csv
 import os
@@ -41,7 +42,7 @@ def get_songs_by_year_and_language(year, language):
     limit = 50  # Max limit per request
     total_tracks = None
 
-    while total_tracks is None or offset != total_tracks:
+    while total_tracks is None or lt(offset, total_tracks):
         # Search query with year (Spotify does not support direct language filter)
         search_query = f"year:{year} {language}"
 
