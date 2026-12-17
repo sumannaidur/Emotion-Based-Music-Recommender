@@ -1,10 +1,15 @@
+import os
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 import pandas as pd
 
 # ✅ Step 1: Set Up Spotify API Credentials
-SPOTIPY_CLIENT_ID = "15adf67aec934fe792bee0d467742326"  # 🔴 Replace with your Client ID
-SPOTIPY_CLIENT_SECRET = "d03b2411aad24b8e80f3257660f9f10f"  # 🔴 Replace with your Client Secret
+
+from dotenv import load_dotenv
+load_dotenv()
+
+SPOTIPY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIPY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 
 # ✅ Step 2: Authenticate with Spotify
 print("[INFO] Authenticating with Spotify API...")
