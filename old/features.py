@@ -9,10 +9,14 @@ import re
 from pydub import AudioSegment
 
 # Spotify and YouTube credentials
-SPOTIPY_CLIENT_ID = "15adf67aec934fe792bee0d467742326"
-SPOTIPY_CLIENT_SECRET = "d03b2411aad24b8e80f3257660f9f10f"
+
+from dotenv import load_dotenv
+load_dotenv()
+
+SPOTIPY_CLIENT_ID = os.environ["SPOTIFY_CLIENT_ID"]
+SPOTIPY_CLIENT_SECRET = os.environ["SPOTIFY_CLIENT_SECRET"]
 SPOTIPY_REDIRECT_URI = "http://127.0.0.1:8888/callback"
-YOUTUBE_API_KEY = "AIzaSyDVUD2sWD33a93ScWcOdKn6nnJtk06yiQY"
+YOUTUBE_API_KEY = os.environ["YOUTUBE_API_KEY"]
 
 # Authenticate with Spotify
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(client_id=SPOTIPY_CLIENT_ID,
